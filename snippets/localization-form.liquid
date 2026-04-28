@@ -5,8 +5,25 @@
             <h2 class="hide" id="FooterCountryLabelNoScript">{{ 'general.localization.country_label' | t }}</h2>
             <select class="localization-selector-country link" name="country_code" aria-labelledby="FooterCountryLabelNoScript">
             {%- for country in localization.available_countries -%}
+                {% case country.name %}
+                    {% when "United Kingdom" %}
+                        {% assign option_currency_iso = 'GBP' %}
+                        {% assign option_currency_symbol = '£' %}
+                    {% when "United States" %}
+                        {% assign option_currency_iso = 'USD' %}
+                        {% assign option_currency_symbol = '$' %}
+                    {% when "India" %}
+                        {% assign option_currency_iso = 'INR' %}
+                        {% assign option_currency_symbol = '₹' %}
+                    {% when "United Arab Emirates" %}
+                        {% assign option_currency_iso = 'AED' %}
+                        {% assign option_currency_symbol = 'د.إ' %}
+                    {% else %}
+                        {% assign option_currency_iso = country.currency.iso_code %}
+                        {% assign option_currency_symbol = country.currency.symbol %}
+                {% endcase %}
                 <option value="{{ country.iso_code }}" {%- if country.iso_code == localization.country.iso_code %} selected{% endif %}>
-                {{ country.name }} ({{ country.currency.iso_code }} {{ country.currency.symbol }})
+                {{ country.name }} ({{ option_currency_iso }} {{ option_currency_symbol }})
                 </option>
             {%- endfor -%}
             </select>
@@ -24,15 +41,25 @@
           {% case localization.country.name %}
   {% when "United Kingdom" %}
     UK
+    {% assign selected_currency_iso = 'GBP' %}
+    {% assign selected_currency_symbol = '£' %}
   {% when "United States" %}
     US
+    {% assign selected_currency_iso = 'USD' %}
+    {% assign selected_currency_symbol = '$' %}
   {% when "India" %}
     IND
+    {% assign selected_currency_iso = 'INR' %}
+    {% assign selected_currency_symbol = '₹' %}
   {% when "United Arab Emirates" %}
     UAE
+    {% assign selected_currency_iso = 'AED' %}
+    {% assign selected_currency_symbol = 'د.إ' %}
   {% else %}
-    {{ country.code }} {# This is the 2-letter ISO code like CA, DE, AU #}
-{% endcase %}({{ localization.country.currency.iso_code }} {{ localization.country.currency.symbol }})
+    {{ localization.country.iso_code }} {# This is the 2-letter ISO code like CA, DE, AU #}
+    {% assign selected_currency_iso = localization.country.currency.iso_code %}
+    {% assign selected_currency_symbol = localization.country.currency.symbol %}
+{% endcase %}({{ selected_currency_iso }} {{ selected_currency_symbol }})
                 </span>
 
                 <span class="icon-dropdown inline-icon--wrapper icon--right">
@@ -47,15 +74,25 @@
                     {% case country.name %}
   {% when "United Kingdom" %}
     UK
+    {% assign item_currency_iso = 'GBP' %}
+    {% assign item_currency_symbol = '£' %}
   {% when "United States" %}
     US
+    {% assign item_currency_iso = 'USD' %}
+    {% assign item_currency_symbol = '$' %}
   {% when "India" %}
     IND
+    {% assign item_currency_iso = 'INR' %}
+    {% assign item_currency_symbol = '₹' %}
   {% when "United Arab Emirates" %}
     UAE
+    {% assign item_currency_iso = 'AED' %}
+    {% assign item_currency_symbol = 'د.إ' %}
   {% else %}
-    {{ country.code }} {# This is the 2-letter ISO code like CA, DE, AU #}
-{% endcase %} ({{ country.currency.iso_code }} {{ country.currency.symbol }})
+    {{ country.iso_code }} {# This is the 2-letter ISO code like CA, DE, AU #}
+    {% assign item_currency_iso = country.currency.iso_code %}
+    {% assign item_currency_symbol = country.currency.symbol %}
+{% endcase %} ({{ item_currency_iso }} {{ item_currency_symbol }})
                     </a>
                 </li>
                 {% endfor %}
