@@ -41,6 +41,21 @@
       "block_order": [],
       "name": "t:sections.image--image-with-text.presets.name"
     },
+    "coming_soon_region_ae": {
+      "type": "coming-soon-region",
+      "disabled": false,
+      "settings": {
+        "eyebrow": "Funky Nation",
+        "market_label": "UAE",
+        "heading": "COMING SOON",
+        "message": "<p>New energy, fresh drops, and a stronger shopping experience are on the way.</p>",
+        "section_padding_top": 35,
+        "section_padding_bottom": 35
+      },
+      "blocks": {},
+      "block_order": [],
+      "name": "Coming soon region"
+    },
     "slideshow_cEzUF4": {
       "disabled": true,
       "settings": {},
@@ -108,6 +123,7 @@
     "scrolling_banner_4zy74H",
     "image_with_text_overlay_z4aTEb",
     "image_with_text_HRKJz",
+    "coming_soon_region_ae",
     "17515398416e4c2d51",
     "gallery_slideshow_nmEYBf",
     "gallery_slideshow_iHE3wV",
